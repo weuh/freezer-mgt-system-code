@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Create a SubZero account to manage your freezer operations and cold-storage inventory.">
+    <title>Create account | SubZero</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #172a3a;
+            --muted: #778896;
+            --line: #e5ecef;
+            --teal: #168c87;
+            --nav: #142b3b;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        }
+        * { box-sizing: border-box; }
+        body { min-width: 320px; min-height: 100vh; margin: 0; color: var(--ink); background: #f5f8fa; }
+        button, input { font: inherit; }
+        a { color: inherit; text-decoration: none; }
+        .auth-layout { display: grid; min-height: 100vh; grid-template-columns: minmax(320px, .9fr) minmax(480px, 1.1fr); }
+        .brand-panel { position: relative; display: flex; min-height: 100vh; flex-direction: column; overflow: hidden; padding: 34px clamp(30px, 5vw, 72px); color: white; background: var(--nav); }
+        .brand-panel::before, .brand-panel::after { position: absolute; z-index: 0; border: 1px solid #ffffff13; border-radius: 50%; content: ""; }
+        .brand-panel::before { top: 19%; right: -265px; width: 570px; height: 570px; }
+        .brand-panel::after { top: 26%; right: -195px; width: 430px; height: 430px; }
+        .brand, .brand-copy, .brand-footer { position: relative; z-index: 1; }
+        .brand { display: inline-flex; width: fit-content; align-items: center; gap: 11px; font-size: 19px; font-weight: 750; letter-spacing: -.6px; }
+        .brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 11px; color: white; background: #188f89; }
+        .brand-mark svg { width: 20px; height: 20px; }
+        .brand-copy { max-width: 475px; margin: auto 0; padding: 46px 0 68px; }
+        .eyebrow { margin: 0 0 15px; color: #70d1c5; font-size: 10px; font-weight: 750; letter-spacing: 1.6px; text-transform: uppercase; }
+        .brand-copy h1 { margin: 0; font-size: clamp(35px, 4.2vw, 55px); font-weight: 690; letter-spacing: -2.4px; line-height: 1.08; }
+        .brand-copy > p:not(.eyebrow) { max-width: 405px; margin: 20px 0 31px; color: #adbec8; font-size: 14px; line-height: 1.8; }
+        .benefits { display: grid; gap: 15px; margin: 0; padding: 0; list-style: none; color: #d8e3e8; font-size: 12px; }
+        .benefits li { display: flex; align-items: center; gap: 11px; }
+        .check { display: grid; width: 21px; height: 21px; flex: 0 0 auto; place-items: center; border: 1px solid #ffffff27; border-radius: 50%; color: #70d1c5; font-size: 11px; }
+        .brand-footer { color: #879ca8; font-size: 10px; }
+        .form-panel { display: grid; place-items: center; padding: 36px 28px; }
+        .form-wrap { width: min(100%, 430px); }
+        .mobile-brand { display: none; }
+        .form-heading { margin-bottom: 24px; }
+        .form-heading h2 { margin: 0; font-size: 27px; font-weight: 720; letter-spacing: -1px; }
+        .form-heading p { margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+        .sign-in-prompt { margin: 17px 0 21px; color: #71818c; font-size: 11px; }
+        .sign-in-prompt a, .terms a { color: var(--teal); font-weight: 650; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+        .field { display: grid; min-width: 0; gap: 7px; }
+        .field.full { grid-column: 1 / -1; }
+        .field label { color: #405461; font-size: 10px; font-weight: 650; }
+        .field input { width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; outline: none; color: var(--ink); background: white; font-size: 11px; transition: border-color .2s, box-shadow .2s; }
+        .field select { width: 100%; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; outline: none; color: var(--ink); background: white; font-size: 11px; }
+        .field input::placeholder { color: #a5b0b6; }
+        .field input:focus, .field select:focus { border-color: #73bcb5; box-shadow: 0 0 0 3px #168c871a; }
+        .password-control { position: relative; }
+        .password-control input { padding-right: 57px; }
+        .reveal-button { position: absolute; top: 0; right: 8px; height: 42px; padding: 0 5px; border: 0; color: #788b96; background: transparent; font-size: 10px; font-weight: 600; }
+        .terms { display: flex; align-items: flex-start; gap: 9px; margin: 18px 0; color: #70818b; font-size: 10px; line-height: 1.6; }
+        .terms input { width: 14px; height: 14px; flex: 0 0 auto; margin: 1px 0 0; accent-color: var(--teal); }
+        .submit-button { width: 100%; height: 43px; border: 0; border-radius: 8px; color: white; background: var(--teal); font-size: 11px; font-weight: 680; transition: background .2s, transform .2s; }
+        .submit-button:hover { transform: translateY(-1px); background: #117872; }
+        .submit-button:disabled { cursor: wait; opacity: .65; transform: none; }
+        .form-message { min-height: 18px; margin: 11px 0 0; color: #b34e46; font-size: 10px; line-height: 1.6; }
+        .form-message.success { color: #217c68; }
+        .security-note { display: flex; justify-content: center; gap: 7px; margin-top: 19px; color: #8998a1; font-size: 9px; }
+        @media (max-width: 850px) {
+            .auth-layout { grid-template-columns: minmax(285px, .75fr) minmax(430px, 1.25fr); }
+            .brand-panel { padding-right: 30px; padding-left: 30px; }
+        }
+        @media (max-width: 680px) {
+            .auth-layout { display: block; }
+            .brand-panel { display: none; }
+            .form-panel { min-height: 100vh; padding: 26px 22px; }
+            .form-wrap { max-width: 430px; }
+            .mobile-brand { display: inline-flex; margin-bottom: 45px; }
+            .form-heading h2 { font-size: 25px; }
+        }
+        @media (max-width: 420px) {
+            .form-panel { padding: 22px 17px; }
+            .mobile-brand { margin-bottom: 34px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .field.full { grid-column: auto; }
+        }
+    </style>
+</head>
+<body>
+    <main class="auth-layout">
+        <aside class="brand-panel" aria-label="About SubZero">
+            <a class="brand" href="login.html">
+                <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4 7l16 10M4 17 20 7M8 4l4 2 4-2M8 20l4-2 4 2M3 10l1 4-2 3M22 7l-1 4 2 3M2 7l3 1 1-3M18 19l1-3 3 1"/></svg></span>
+                SubZero
+            </a>
+            <div class="brand-copy">
+                <p class="eyebrow">Cold storage, in control</p>
+                <h1>A clearer view of your cold chain.</h1>
+                <p>Bring freezer monitoring, stock levels, and facility activity together in one calm, reliable workspace.</p>
+                <ul class="benefits">
+                    <li><span class="check" aria-hidden="true">✓</span> Monitor temperatures as they change</li>
+                    <li><span class="check" aria-hidden="true">✓</span> Keep every inventory item accounted for</li>
+                    <li><span class="check" aria-hidden="true">✓</span> Spot equipment issues sooner</li>
+                </ul>
+            </div>
+            <div class="brand-footer">© <span class="current-year"></span> SubZero · Cold-chain clarity.</div>
+        </aside>
+
+        <section class="form-panel" aria-labelledby="formTitle">
+            <div class="form-wrap">
+                <a class="brand mobile-brand" href="login.html">
+                    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4 7l16 10M4 17 20 7M8 4l4 2 4-2M8 20l4-2 4 2M3 10l1 4-2 3M22 7l-1 4 2 3M2 7l3 1 1-3M18 19l1-3 3 1"/></svg></span>
+                    SubZero
+                </a>
+                <header class="form-heading">
+                    <h2 id="formTitle">Create your account</h2>
+                </header>
+                <p class="sign-in-prompt">Already have an account? <a href="login.html">Sign in</a></p>
+                <form id="registerForm" action="auth.php" method="post">
+                    <input type="hidden" name="csrf_token" id="csrfToken">
+                    <input type="hidden" name="auth_action" value="register">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="firstName">First name</label>
+                            <input id="firstName" name="firstName" autocomplete="given-name" maxlength="60" placeholder="Jordan" required>
+                        </div>
+                        <div class="field">
+                            <label for="lastName">Last name</label>
+                            <input id="lastName" name="lastName" autocomplete="family-name" maxlength="60" placeholder="Davis" required>
+                        </div>
+                        <div class="field full">
+                            <label for="workEmail">Work email</label>
+                            <input id="workEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@company.com" required>
+                        </div>
+                        <div class="field full">
+                            <label for="role">Workspace role</label>
+                            <select id="role" name="role" required>
+                                <option value="field_officer">Field officer</option>
+                                <option value="outlet_manager">Outlet owner / manager</option>
+                                <option value="technician">Technician</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="password">Password</label>
+                            <div class="password-control">
+                                <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="At least 8 characters" required>
+                                <button class="reveal-button" type="button" data-password-target="password" aria-label="Show password">Show</button>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="confirmPassword">Confirm password</label>
+                            <div class="password-control">
+                                <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Enter it again" required>
+                                <button class="reveal-button" type="button" data-password-target="confirmPassword" aria-label="Show confirm password">Show</button>
+                            </div>
+                        </div>
+                    </div>
+                    <label class="terms" for="acceptTerms">
+                        <input id="acceptTerms" name="acceptTerms" type="checkbox" required>
+                        <span>I agree to SubZero Terms of Service and Privacy Policy.</span>
+                    </label>
+                    <button class="submit-button" type="submit">Create account</button>
+                    <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+                </form>
+                <div class="security-note"><span aria-hidden="true">▣</span> Your account details are protected.</div>
+            </div>
+        </section>
+    </main>
+    <script>
+        document.querySelector(".current-year").textContent = new Date().getFullYear();
+
+        document.querySelectorAll("[data-password-target]").forEach((button) => {
+            button.addEventListener("click", () => {
+                const input = document.getElementById(button.dataset.passwordTarget);
+                const showPassword = input.type === "password";
+                input.type = showPassword ? "text" : "password";
+                button.textContent = showPassword ? "Hide" : "Show";
+                button.setAttribute("aria-label", `${showPassword ? "Hide" : "Show"} ${input.labels[0].textContent.toLowerCase()}`);
+            });
+        });
+
+        const registerForm = document.getElementById("registerForm");
+        const password = document.getElementById("password");
+        const confirmPassword = document.getElementById("confirmPassword");
+        const formMessage = document.getElementById("formMessage");
+        const submitButton = registerForm.querySelector("[type=submit]");
+        const errorMessages = {
+            invalid_registration: "Check your details and make sure the passwords match.",
+            email_exists: "An account with that email already exists. Try signing in instead.",
+            csrf: "Your session expired. Refresh the page and try again.",
+            service_unavailable: "We couldn't connect to the account database. Please try again shortly."
+        };
+        const errorCode = new URLSearchParams(window.location.search).get("error");
+        if (errorMessages[errorCode]) formMessage.textContent = errorMessages[errorCode];
+
+        submitButton.disabled = true;
+        fetch("auth.php?csrf=1", { headers: { Accept: "application/json" }, credentials: "same-origin" })
+            .then((response) => {
+                if (!response.ok) throw new Error("Could not start a secure session.");
+                return response.json();
+            })
+            .then((data) => {
+                if (typeof data.csrf_token !== "string") throw new Error("The secure session token is missing.");
+                document.getElementById("csrfToken").value = data.csrf_token;
+                submitButton.disabled = false;
+            })
+            .catch(() => {
+                formMessage.textContent = "Unable to connect to the account service. Open this page through XAMPP and check that Apache is running.";
+            });
+
+        function validatePasswordMatch() {
+            confirmPassword.setCustomValidity(
+                confirmPassword.value && confirmPassword.value !== password.value
+                    ? "Passwords do not match."
+                    : ""
+            );
+        }
+        password.addEventListener("input", validatePasswordMatch);
+        confirmPassword.addEventListener("input", validatePasswordMatch);
+        registerForm.addEventListener("submit", () => {
+            validatePasswordMatch();
+            formMessage.classList.remove("success");
+        });
+    </script>
+</body>
+</html>
